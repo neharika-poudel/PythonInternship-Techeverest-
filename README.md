@@ -316,4 +316,156 @@ f. Boolean Type
 
     -> You can’t use lists as dictionary keys, but you can use tuples if they only have unchangeable items.
 
+## Day 5 – Conditionals and Loops 
+### Conditionals
+    Conditionals in python is a decision making process(one way or two way)that help a program make choices.
+    They check if something is True or False and then decide what to do next.
+    It’s like giving the program some rules — “if this happens, do that.”
+
+    if → checks one condition. If it’s True, that block of code runs.
+    elif → means else if. It runs only if the first condition was False but this one is True.
+    else → runs when all other conditions are False.
+
+    Notes:
+    Your program looks at the conditions from top to bottom and runs the first one that’s True.
+
+#### Example 
+
+    if condition:
+    do something
+    elif another_condition:
+    do something else
+    else:
+    do this when all are false
+
+
+### Logical Operators
+    Logical operators help you combine multiple conditions together using and, or, or not concept.
+
+    and → all conditions must be True.(Both condition should be true)
+    or → only one condition needs to be True.(atleast one condition should be true)
+    not → flips True to False, and False to True.(opposite)
+
+
+### Loops
+    Loops are used when we want to repeat a task multiple times without writing the same line again and again.They keep running until we tell them to stop.
+
+    There are two main loops in Python:
     
+#### for loop  
+    used when you already know how many times something should repeat.
+    It goes through each item in a sequence like a list, string, or range of numbers.
+
+#### while loop 
+    used when you don’t know exactly how many times to run.
+    It continues running as long as the condition is True.
+
+ ### Loop Control Statements
+
+    Sometimes, we need to control how our loop behaves — stop it early or skip something.
+
+#### break 
+    stops the loop completely, even if not finished yet.
+    (Example: you’re counting numbers, but you stop when you reach 10.)
+
+#### continue 
+    skips the current loop step and goes to the next one.
+    (Example: print all numbers except 5 — when it’s 5, skip and continue.)
+
+#### My Experience
+    In my first week, I learned Python basics like variables, data types, strings, lists, tuples, conditionals, loops, and logical operators. I practiced small programs like checking even/odd numbers, FizzBuzz, word frequency, and list manipulations. I mainly used Programiz, W3Schools, and internship materials as learning resources. While coding, I faced syntax errors, indentation problems, and logic mistakes, which I solved by carefully reading error messages and practicing repeatedly.
+
+    This week also helped me gain confidence in writing my own code. I enjoyed experimenting with loops and conditionals, seeing how small changes can affect the program output. Overall, it strengthened my problem-solving skills, logical thinking, and understanding of Python programming.
+    
+## Week second
+## Day 6 – Functions 
+
+    Functions are small sections of code that do a specific job.They help make  program shorter, cleaner, and easier to reuse.Instead of writing the same code many times, you can simply call the function whenever needed.
+
+    Syntax
+
+    def function_name(parameters):
+    # code to run
+    return value
+
+
+### Notes
+
+    def → used to define (create) a function.
+    parameters → information or data sent into the function.
+    return → gives back a result or output from the function.
+
+    You must call the function to make it work.
+
+### Types of Functions
+    1.Built-in Functions – already provided by Python.
+    Example: print(), len(), max(), type()
+
+    2.User-defined Functions – functions that you create yourself using def.
+    
+#### Advantages of Using Functions
+    It avoids writing the same code again and again.
+    Easier to find and fix mistakes.
+    Keeps big programs neat and organized.
+    Lets you reuse code whenever you need it.
+
+#### Default Arguments
+    You can set a default value for a function parameter.If you don’t pass a value while calling the function, Python uses the default one automatically.
+
+## Day 7 – Dictionaries and Sets
+
+### Dictionaries
+    A dictionary is a data structure in Python that stores information in key–value pairs.
+    Each key is linked to a specific value, making it easy to find data quickly without using indexes like in lists
+    Example:
+    fruits = {
+    "apple": 120,
+     "banana": 80
+    }
+
+### Notes
+    Keys must be unique.
+    Values can be any data type.
+
+
+### Common Methods
+    dict.keys() → returns all keys.
+    dict.values() → returns all values.
+    dict.items() → returns all key-value pairs.
+    del dict[key] → removes an item.
+
+### Sets
+    A set is a collection of unique elements that it automatically removes duplicates.
+    It’s useful for tasks that involve comparing or combining groups of items.
+
+    Example:
+    numbers = {1, 2, 2, 3, 4}
+     Output: {1, 2, 3, 4}
+
+### Notes
+    Sets are unordered → no index positions.
+    Used for mathematical operations like union, intersection, and difference. 
+
+## Day 9 – Nested Loops and Logic 
+
+### Nested Loops
+    A nested loop means having one loop inside another loop.
+    It is used when we need to repeat a set of actions multiple times within another repetition.
+    In simple terms, the outer loop runs first, and for each turn of the outer loop, the inner loop runs completely.
+    Nested loops are very helpful for creating patterns, tables, or working with multi-level data like lists inside lists.
+
+    Syntax
+
+    for i in range(x):        
+    for j in range(y):    
+        # code to repeat
+
+    Example
+
+    for i in range(3):       # Outer loop
+    for j in range(2):   # Inner loop
+        print(i, j)
+
+
+ #### My experience
+    During Days 6–9, I learned functions, dictionaries, sets, and nested loops in Python. Functions help make code shorter, cleaner, and reusable, and I practiced creating user-defined functions with parameters, return values, and default arguments. I also learned about dictionaries, which store key–value pairs, and sets, which store unique elements and are useful for operations like union or intersection.  
