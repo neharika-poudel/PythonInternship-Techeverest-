@@ -468,4 +468,237 @@ f. Boolean Type
 
 
  #### My experience
-    During Days 6–9, I learned functions, dictionaries, sets, and nested loops in Python. Functions help make code shorter, cleaner, and reusable, and I practiced creating user-defined functions with parameters, return values, and default arguments. I also learned about dictionaries, which store key–value pairs, and sets, which store unique elements and are useful for operations like union or intersection.  
+    During Days 6–9, I learned functions, dictionaries, sets, and nested loops in Python. Functions help make code shorter, cleaner, and reusable, and I practiced creating user-defined functions with parameters, return values, and default arguments. I also learned about dictionaries, which store key–value pairs, and sets, which store unique elements and are useful for operations like union or intersection. 
+
+## Day 11 – List Comprehension and Lambda Functions
+
+### List Comprehension
+
+    List comprehension is a simple and short way to make new lists in Python.
+    Normally, we use a for loop to create lists, but list comprehension lets us do it in a single line.
+
+
+    Example 1 
+    numbers = [1, 2, 3, 4, 5]
+    squares = []
+    for n in numbers:
+        squares.append(n ** 2)
+        print(squares)
+
+    Example 2 (Using list comprehension)
+    numbers = [1, 2, 3, 4, 5]
+    squares = [n ** 2 for n in numbers]
+    print(squares)
+    It means → for every item in the list, do something and create a new list.
+
+
+    We can also add a condition:
+    even = [n for n in numbers if n % 2 == 0]
+    print(even)
+
+
+    Lambda Functions
+
+    A lambda is a small, one-line function that does not need a name.
+    We mostly use it when we need a simple function for a short task.
+
+    Example
+    add = lambda a, b: a + b
+    print(add(3, 5))
+
+    Output: 8
+
+    We can also use lambda with map() and filter():
+
+    numbers = [1, 2, 3, 4, 5]
+    squared = list(map(lambda x: x ** 2, numbers))
+    print(squared)
+
+    odd = list(filter(lambda x: x % 2 != 0, numbers))
+    print(odd)
+
+## Day 12 – File Handling
+    
+    File handling in Python is used to read, write, and store information permanently in a file.
+    It helps us save data so that it can be used even after the program is closed.
+
+    We use the built-in open() function to open files.
+
+    Common Modes
+    'r' – Read  
+    'w' – Write (writes)  
+    'a' – Append (adds new data)  
+
+
+    We mostly use with open() because it closes the file automatically after use.
+
+    Example  (Writing to a file)
+    with open("note.txt", "w") as file:
+    file.write("This is my first note.")
+    print("Data saved to note.txt")
+
+    Example  (Reading a file)
+    with open("note.txt", "r") as file:
+    print(file.read())
+
+    Example (Counting lines in a file)
+    with open("note.txt", "r") as file:
+    lines = file.readlines()
+    print("Total lines:", len(lines))
+
+## Day 13 – Error Handling
+
+    Error handling helps us control what happens when something goes wrong in a program.
+    For example, if a user divides by zero or tries to open a missing file, we can show a friendly message instead of crashing the program.
+
+    We use try, except, and finally to handle errors.
+
+
+    try:
+        # risky code
+    except ErrorName:
+        # what to do if error happens
+    finally:
+        # always runs at the end
+
+    Example  (Division by zero)
+    try:
+    a = int(input("Enter a number: "))
+    b = int(input("Enter another number: "))
+    print(a / b)
+    
+    except ZeroDivisionError:
+    print("You cannot divide by zero!")
+
+    finally:
+    print("Program complete.")
+
+
+## Day 14 – Basic Modules and Packages
+
+    Modules are Python files that contain useful code that we can reuse in other programs.
+    Instead of writing everything from scratch, we can just import them.
+
+    Types
+
+    Built-in modules – already available in Python (like math, random, datetime).
+    decimal,math,random -> modules in python => standard library
+
+    import random
+    x = ['a','b','c','d','e']
+    print(random.choice(x)) # kunai euta random va;ue choose garna milxa
+
+    import math
+    print(math.pi)
+
+    print(math.sqrt(4))
+
+    print(math.cos(math.pi))# cos (pi) = -1
+
+    print(math.exp(10))
+
+    print(math.log10(1000)) # log10 = 3
+
+    print(math.sinh(1))
+
+    print(math.factorial(6))
+
+    import datetime
+    print("Current time:", datetime.datetime.now())
+
+
+## Day 15 – Mini Project: File Logger Utility
+
+    This small project saves whatever note the user types along with the current time.
+    It combines file handling and the datetime module.
+
+    Example
+    from datetime import datetime
+
+    def log_note():
+        note = input("Enter your note: ")
+        with open("notes.txt", "a") as file:
+            time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            file.write(f"[{time}] {note}\n")
+        print("Note saved successfully!")
+
+    log_note()
+
+
+    When you run this, it will create a file named notes.txt and store your notes with timestamps.
+
+## Day 16 – Recursion and More Functions
+
+### Recursion
+
+    Recursion means a function calling itself again and again until it reaches a stopping point.
+    It’s used in problems like finding factorials or Fibonacci numbers.
+
+    Example
+    def countdown(n):
+        if n == 0:
+            print("Done!")
+        else:
+            print(n)
+            countdown(n - 1)
+
+    countdown(5)
+
+
+## Day 17 – Introduction to Object-Oriented Programming (OOP)
+
+    OOP is a style of programming where we group related code together into classes and objects.
+    It helps make large programs more organized and reusable.
+
+    Class → a blueprint (like a plan for creating an object).
+
+    Object → a real thing created from the class.
+
+    Constructor → a special function called __init__ that runs automatically when we create an object.
+
+    Example
+    class Car:
+        def __init__(self, brand, speed):
+            self.brand = brand
+            self.speed = speed
+
+    def start(self):
+        print(f"{self.brand} is starting...")
+
+    def stop(self):
+        print(f"{self.brand} stopped.")
+
+    my_car = Car("Toyota", 120)
+    my_car.start()
+    my_car.stop()
+
+## Day 18 – Practice and Revision
+
+    (Saving quiz score to a file)
+    from datetime import datetime
+
+    score = 8
+    with open("quiz_score.txt", "a") as file:
+        file.write(f"Score: {score}/10 - {datetime.now()}\n")
+
+    print("Quiz score saved successfully!")
+
+    Example (Using all concepts together)
+    def greet(name):
+        return f"Hello {name}!"
+
+    names = ["Neha", "Roshni", "Shruti"]
+    messages = [greet(name) for name in names]
+
+    for msg in messages:
+        print(msg)
+
+### My Experience in Week 3
+
+    In my third week, I learned intermediate Python topics like list comprehension, lambda functions, file handling, error handling, modules, recursion, and OOP.
+    These topics helped me write cleaner and more powerful code.
+    I practiced saving data to files, handling errors safely, and organizing code into classes.
+    I found OOP very interesting because it works like real-life examples — objects with their own data and actions.
+    This week made me feel more confident to work on small projects and start writing my own scripts using functions and files.
+
+   
