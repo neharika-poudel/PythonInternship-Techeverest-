@@ -1,0 +1,14 @@
+# Fibonacci recursion
+def fib(n):
+    if n <= 1:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+for i in range(6):
+    print(fib(i), end=" ")
+
+# *args example
+def total(*nums):
+    print(sum(nums))
+
+total(3, 5, 7)
